@@ -1,0 +1,14 @@
+name: patchdraw
+
+services:
+  api:
+    build: ./backend
+    ports: ["14200:14200"]
+    environment:
+      PATCHDRAW_DB: /data/patchdraw.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["9200:80"]
+    depends_on: [api]
